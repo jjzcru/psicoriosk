@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/montserrat";
+
+/* Class-based dark mode: `.dark` on <html> is set before first paint by the
+   inline script in worker/document.tsx and then by the theme toggle. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Brand palette (docs/adr/0004-brand-palette-and-typography.md)
+ *   #1848a0  azul oscuro   -> primary (light mode)
+ *   #a1d1ff  celeste       -> accent (light) / primary (dark)
+ *   #ffffff  blanco        -> background (light)
+ * Everything else is a tint/shade derived from those two blues.
+ */
+:root {
+  --radius: 0.875rem;
+
+  --brand-blue: #1848a0;
+  --brand-sky: #a1d1ff;
+
+  --background: #ffffff;
+  --foreground: #0f1f3d;
+  --card: #ffffff;
+  --card-foreground: #0f1f3d;
+  --popover: #ffffff;
+  --popover-foreground: #0f1f3d;
+  --primary: #1848a0;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf4ff;
+  --secondary-foreground: #123a85;
+  --muted: #f3f8fe;
+  --muted-foreground: #475673;
+  --accent: #a1d1ff;
+  --accent-foreground: #0d2b66;
+  --destructive: #c4321f;
+  --border: #d8e6f6;
+  --input: #d8e6f6;
+  --ring: #1848a0;
+
+  /* Section backgrounds */
+  --surface-soft: #f3f8fe;
+  --surface-hero: linear-gradient(180deg, #eaf4ff 0%, #ffffff 100%);
+}
+
+.dark {
+  --background: #0a1530;
+  --foreground: #e9f2ff;
+  --card: #0f1d40;
+  --card-foreground: #e9f2ff;
+  --popover: #0f1d40;
+  --popover-foreground: #e9f2ff;
+  --primary: #a1d1ff;
+  --primary-foreground: #0a2257;
+  --secondary: #15285a;
+  --secondary-foreground: #e9f2ff;
+  --muted: #13244f;
+  --muted-foreground: #a8bbd9;
+  --accent: #1d3a7a;
+  --accent-foreground: #e9f2ff;
+  --destructive: #ff8a7a;
+  --border: rgb(161 209 255 / 0.16);
+  --input: rgb(161 209 255 / 0.22);
+  --ring: #a1d1ff;
+
+  --surface-soft: #0d1a39;
+  --surface-hero: linear-gradient(180deg, #102452 0%, #0a1530 100%);
+}
+
+@theme inline {
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Playfair Display Variable", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --color-surface-soft: var(--surface-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    /* Keeps anchored section headings clear of the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility bg-hero {
+  background: var(--surface-hero);
+}
