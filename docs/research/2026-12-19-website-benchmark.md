@@ -54,6 +54,8 @@
 | Menciona el Consejo Técnico de Psicología                                | 0                                  | ❌                               |
 | Newsletter, podcast o prensa, tarjetas de regalo, logos de universidades | 0                                  | ❌                               |
 
++++
+
 ## Lo que psicoriosk.com ya tiene
 
 - Una sola página con header, hero, sobre mí, servicios (6), preguntas frecuentes (9),
@@ -101,23 +103,17 @@
 | **Feed de Instagram incrustado** | Agrega scripts y rastreo de terceros y choca con el CSP. Basta con un enlace al perfil.                                                                          |
 | **Sistema de reservas propio**   | Google Calendar ya permite reservar por cuenta propia sin mantenimiento. Ver la comparación de reservas (Punctual frente a Google).                              |
 
++++
+
 ## Recomendaciones
 
 ### Corto plazo: días, sin páginas nuevas
 
-1. Mencionar el **Consejo Técnico de Psicología** junto a "Idoneidad 8468", en "Acerca
-   de mí" y en el footer.
-2. Agregar el **911** al aviso de crisis. Validar el aviso completo con ella (ya está
-   marcado como `TODO(content)`).
-3. Agregar una sección **"¿En qué te puedo ayudar?"** después de "Acerca de mí", con una
-   lista de motivos de consulta (ansiedad, depresión, desregulación emocional, duelo,
-   momentos de crisis…). Redactarla a partir de su bio, marcarla como `TODO(content)` y
-   confirmarla con ella.
-4. Agregar una sección **"Cómo trabajo"** con 3 o 4 pasos: agenda tu cita → primera
-   sesión → plan de trabajo → seguimiento. Reutilizar la respuesta del FAQ sobre la
-   primera sesión.
-5. Agregar al FAQ la pregunta **"¿Cómo funcionan las sesiones virtuales?"** (plataforma,
-   qué se necesita, un espacio privado).
+1. Mencionar el **Consejo Técnico de Psicología** junto a "Idoneidad 8468", en "Acerca de mí" y en el footer.
+2. Agregar el **911** al aviso de crisis. Validar el aviso completo con ella (ya está marcado como `TODO(content)`).
+3. Agregar una sección **"¿En qué te puedo ayudar?"** después de "Acerca de mí", con una lista de motivos de consulta (ansiedad, depresión, desregulación emocional, duelo, momentos de crisis…). Redactarla a partir de su bio, marcarla como `TODO(content)` y confirmarla con ella.
+4. Agregar una sección **"Cómo trabajo"** con 3 o 4 pasos: agenda tu cita → primera sesión → plan de trabajo → seguimiento. Reutilizar la respuesta del FAQ sobre la primera sesión.
+5. Agregar al FAQ la pregunta **"¿Cómo funcionan las sesiones virtuales?"** (plataforma, qué se necesita, un espacio privado).
 
 ### Mediano plazo: semanas, primera página adicional
 
@@ -127,39 +123,28 @@
    - que no se usan cookies
    - cómo ejercer los derechos de acceso, rectificación y eliminación
 
-   Es la primera página adicional del sitio, que es la señal del ADR 0009 para decidir
-   el ruteo. Lo más simple es una ruta renderizada por Hono, sin TanStack Router, y
+   Es la primera página adicional del sitio, que es la señal del ADR 0009 para decidir el ruteo. Lo más simple es una ruta renderizada por Hono, sin TanStack Router, y
    registrar la decisión en un ADR nuevo.
-
 2. **Horarios** en Contacto (y en el campo `openingHours` del JSON-LD).
-3. Página de **términos y consentimiento informado** (`/terminos`): cancelación,
-   confidencialidad y sus límites, terapia en línea, y menores de edad (evaluaciones).
+3. Página de **términos y consentimiento informado** (`/terminos`): cancelación, confidencialidad y sus límites, terapia en línea, y menores de edad (evaluaciones).
    Idealmente revisada por un abogado.
 4. **Sesiones en inglés**, solo si ella las ofrece: una sección o página corta en inglés.
 
 ### Largo plazo: meses
 
-1. **Artículos o blog**, solo con el compromiso de publicar con regularidad (por
-   ejemplo, una vez al mes). Los temas pueden coincidir con los motivos de consulta para
-   el SEO.
-2. Un **recurso gratuito**, como una guía o ficha de trabajo relacionada con ACT, para
-   atraer visitantes.
-3. **Presencia en búsquedas** más allá del sitio: un perfil de Google Business y perfiles
-   en directorios que enlacen al sitio (Psychology Today, Psicología y Mente).
+1. **Artículos o blog**, solo con el compromiso de publicar con regularidad (por ejemplo, una vez al mes). Los temas pueden coincidir con los motivos de consulta para el SEO.
+2. Un **recurso gratuito**, como una guía o ficha de trabajo relacionada con ACT, para atraer visitantes.
+3. **Presencia en búsquedas** más allá del sitio: un perfil de Google Business y perfiles en directorios que enlacen al sitio (Psychology Today, Psicología y Mente).
 4. Reevaluar los **testimonios** después de revisar el código de ética.
-5. Reevaluar un **sistema de reservas propio** si Google Calendar deja de cubrir lo que
-   ella necesita.
+5. Reevaluar un **sistema de reservas propio** si Google Calendar deja de cubrir lo que ella necesita.
 
 ## Notas específicas de Panamá
 
-- **Licencia:** ejercer la psicología requiere un _certificado de idoneidad_ emitido por
-  el Consejo Técnico de Psicología (Ley 55 de 2002, según la investigación; no se
-  verificó contra el texto de la ley). Ningún sitio de la muestra menciona el Consejo.
-- **Protección de datos:** la Ley 81 de 2019 regula los datos personales en Panamá.
-  Ninguna de las 3 políticas de privacidad de la muestra la cita: una cita el RGPD
-  europeo y otra parece una plantilla adaptada de España.
-- **Detalles locales vistos en la muestra:** Yappy como método de pago, 911 como número
-  de emergencias y números de WhatsApp con +507.
+- **Licencia:** ejercer la psicología requiere un _certificado de idoneidad_ emitido por el Consejo Técnico de Psicología (Ley 55 de 2002, según la investigación; no se verificó contra el texto de la ley). Ningún sitio de la muestra menciona el Consejo.
+- **Protección de datos:** la Ley 81 de 2019 regula los datos personales en Panamá. Ninguna de las 3 políticas de privacidad de la muestra la cita: una cita el RGPD europeo y otra parece una plantilla adaptada de España.
+- **Detalles locales vistos en la muestra:** Yappy como método de pago, 911 como número de emergencias y números de WhatsApp con +507.
+
++++
 
 ## Fuentes
 
