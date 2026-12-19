@@ -3,8 +3,8 @@ import { bindings, defineConfig } from "cf/config";
 /**
  * Cloudflare Worker for psicoriosk.com (docs/adr/0002).
  *
- * The Worker does not exist in the Cloudflare account yet; it will be created
- * and deployed from GitHub Actions in a later step (see README.md).
+ * Deployed by Cloudflare Workers Builds from the GitHub repository
+ * (docs/adr/0014): `main` → production, other branches → previews.
  */
 export default defineConfig({
   worker: {
@@ -20,9 +20,9 @@ export default defineConfig({
     assets: {
       notFoundHandling: "none",
     },
-    // Uncomment once the Worker exists in the account (psicoriosk.com is
-    // already a zone there). `www` is redirected to the apex by the Worker.
-    // domains: ["psicoriosk.com", "www.psicoriosk.com"],
+    // Custom domains (the psicoriosk.com zone is in the same account). Both
+    // hosts reach the Worker, which redirects `www` to the apex (SITE_URL).
+    domains: ["psicoriosk.com", "www.psicoriosk.com"],
 
     // Every value the site links to lives here instead of being hard-coded.
     // The Worker validates them on each request (shared/config.ts).

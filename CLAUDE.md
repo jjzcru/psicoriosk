@@ -30,7 +30,8 @@ an ADR needs a new ADR.
   The CLI once wrote `import { cn } from "cn"` and installed a bogus `cn` package; it
   must be `@/lib/utils`.
 - **Commits:** Conventional Commits. Branching is git-flow (`feature/*` from `develop`).
-  There is no deploy workflow yet (ADR 0010); do not add one without being asked.
+  Deploys are done by Cloudflare Workers Builds when
+  `main` changes (ADR 0014); do not add a deploy workflow to GitHub Actions.
 
 ## Commands
 

@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted — 2026-12-19
+Accepted — 2026-12-19. The deployment part is superseded by
+[ADR 0014](0014-deploy-with-workers-builds.md).
 
 ## Decision
 
