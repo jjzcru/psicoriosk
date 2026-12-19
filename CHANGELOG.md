@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-19
+
+### Added
+
+- The Worker is served on the custom domains `psicoriosk.com` and `www.psicoriosk.com`.
+  `www` redirects to the apex.
+
+### Changed
+
+- Deployment now uses Cloudflare Workers Builds: `main` goes to production and other
+  branches go to previews (ADR 0014).
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
@@ -25,4 +37,5 @@ All notable changes to this project are documented here. The format follows
   type-check, test, build).
 - README, CLAUDE.md and architecture decision records in `docs/adr/`.
 
+[0.2.0]: https://github.com/jjzcru/psicoriosk/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jjzcru/psicoriosk/releases/tag/v0.1.0
