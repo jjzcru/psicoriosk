@@ -91,15 +91,21 @@ rendering broken links.
 - [Conventional Commits](https://www.conventionalcommits.org/) for every commit.
 - CI (lint, type-check, test, build) runs on pull requests into `develop` and `main`.
 
-## Deployment (pending)
+## Deployment
 
-Deployment is a later step: a GitHub Actions workflow deploying to Cloudflare, with
-`main` going to production and `develop` to a preview. The Worker does not exist in the
-Cloudflare account yet. To set it up:
+Cloudflare **Workers Builds** deploys the `psicoriosk` Worker from this repository
+([ADR 0014](docs/adr/0014-deploy-with-workers-builds.md)):
 
-1. Create the `psicoriosk` Worker in the account that owns the `psicoriosk.com` zone.
-2. Add the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
-3. Uncomment `domains` in `cloudflare.config.ts`.
-4. Add the deploy workflow (`cf deploy`) and record it in a new ADR.
-5. In the zone, enable Email Obfuscation and create a Web Analytics site (set
-   `CF_WEB_ANALYTICS_TOKEN`).
+- **Production:** pushing to `main` runs `npx cf build` and then
+  `npx cf deploy --prebuilt`. The site is served on `psicoriosk.com`, and
+  `www.psicoriosk.com` redirects to it.
+- **Previews:** pushing to any other branch runs `npx cf previews deploy`.
+
+To release, open a git-flow `release/x.y.z` branch from `develop`, then merge it into
+`main` (tagged `vx.y.z`) and back into `develop`.
+
+The build settings live in the Cloudflare dashboard (Worker → Settings → Builds), not in
+the repo.
+
+Pending zone settings: enable Email Obfuscation, and create a Web Analytics site to get
+the `CF_WEB_ANALYTICS_TOKEN`.
