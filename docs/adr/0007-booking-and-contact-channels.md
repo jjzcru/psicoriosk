@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-12-19
+Accepted — 2026-12-19. Amended 2026-12-19 (email obfuscation, see below).
 
 ## Context
 
