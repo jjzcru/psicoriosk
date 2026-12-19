@@ -1,0 +1,24 @@
+{
+  "plugins": ["react", "unicorn", "typescript", "oxc"],
+  "ignorePatterns": ["dist", ".wrangler", ".cloudflare", "src/components/ui/*"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "as" }],
+    "react/no-danger": "error",
+    "react/rules-of-hooks": "error"
+  },
+  "overrides": [
+    {
+      "files": ["worker/document.tsx"],
+      "rules": {
+        "react/no-danger": "off"
+      }
+    },
+    {
+      "files": ["src/**/*.ts", "src/**/*.tsx", "worker/**/*.ts", "worker/**/*.tsx"],
+      "rules": {
+        "no-console": ["warn", { "allow": ["error", "warn"] }]
+      }
+    }
+  ]
+}
